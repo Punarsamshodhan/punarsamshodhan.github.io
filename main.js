@@ -1,0 +1,6 @@
+const menu=document.querySelector('.menu'), nav=document.querySelector('.nav nav');
+function closeNav(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}
+menu.addEventListener('click',()=>{if(nav.classList.contains('open'))closeNav();else{nav.classList.add('open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Close navigation')}});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNav));
+document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{document.querySelector('#service').value=a.dataset.service}));
+document.querySelector('#inquiry').addEventListener('submit',event=>{event.preventDefault();const data=new FormData(event.currentTarget);const subject='Project inquiry: '+data.get('service');const body='Hello Punarsamshodhan,\n\n'+data.get('message')+'\n\nName: '+data.get('name')+'\nEmail: '+data.get('email')+'\nService: '+data.get('service');location.href='mailto:punarsamshodhan@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);document.querySelector('#feedback').textContent='Email draft requested. If your email app does not open, please email punarsamshodhan@gmail.com directly.'});
